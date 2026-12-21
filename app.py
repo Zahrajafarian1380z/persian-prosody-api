@@ -17,7 +17,7 @@ app.add_middleware(
 )
 
 
-class PoemRequest(BaseModel):
+class PoemInput(BaseModel):
     text: str
 
 
@@ -27,5 +27,5 @@ def health():
 
 
 @app.post("/analyze")
-def analyze(req: PoemRequest):
-    return analyze_poem(req.text)
+def analyze(payload: PoemInput):
+    return analyze_poem(payload.text)
